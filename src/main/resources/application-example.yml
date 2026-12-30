@@ -1,15 +1,15 @@
 # ============================================================================
 # react-agent 示例配置
 #
-# 1) 所有配置统一从 loongmain 开始；
-# 2) model-router 配置位于 loongmain.model-router，agent 配置位于 loongmain.agent；
+# 1) 所有配置统一从 lykke 开始；
+# 2) model-router 配置位于 lykke.model-router，agent 配置位于 lykke.agent；
 # 3) tools / mcp 在 agent 下统一定义，可被多个 agent 复用；
 # 4) agents 下每个 key 对应一个独立的 ReActAgent；
 # 5) agent 的 tools 为空时使用全部启用的内置工具；tools: [] 表示不使用内置工具；
 # 6) agent 的 mcp-servers 为空时使用全部启用的 MCP 服务；mcp-servers: [] 表示不使用 MCP；
 # 7) 默认使用 InMemoryAgentStateStore，并通过 agent 命名空间隔离会话上下文。
 # ============================================================================
-loongmain:
+lykke:
   model-router:
     chat:
       default-provider: deepseek

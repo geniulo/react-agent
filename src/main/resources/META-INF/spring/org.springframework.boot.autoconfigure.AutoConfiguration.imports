@@ -1,2 +1,2 @@
-io.github.loongmain.agent.autoconfigure.ReactAgentAutoConfiguration
-io.github.loongmain.agent.autoconfigure.HarnessAgentAutoConfiguration
+io.github.lykketreff.agent.autoconfigure.ReactAgentAutoConfiguration
+io.github.lykketreff.agent.autoconfigure.HarnessAgentAutoConfiguration
