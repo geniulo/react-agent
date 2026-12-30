@@ -15,7 +15,7 @@ import java.util.Set;
  * <p>一个配置文件可以定义多个 ReActAgent。工具和 MCP 服务在顶层统一定义，每个 agent 通过名称
  * 选择自己需要的工具和 MCP 服务。
  */
-@ConfigurationProperties(prefix = "loongmain.agent", ignoreUnknownFields = false)
+@ConfigurationProperties(prefix = "lykke.agent", ignoreUnknownFields = false)
 public class ReactAgentProperties {
 
     /**
@@ -813,7 +813,7 @@ public class ReactAgentProperties {
      * HarnessAgent 自动配置。
      *
      * <p>仅在 classpath 上存在 {@code agentscope-harness} 且已启用自动配置时生效。创建的
-     * HarnessAgent 默认会把 {@code loongmain.agent.agents} 中的每个 ReActAgent 通过
+     * HarnessAgent 默认会把 {@code lykke.agent.agents} 中的每个 ReActAgent 通过
      * {@code DynamicSubagentRegistry} 注册为自己的子 Agent（见 {@link #autoBindSubagents}）。
      */
     public static class Harness {
@@ -864,7 +864,7 @@ public class ReactAgentProperties {
         private String workspace;
 
         /**
-         * HarnessAgent 的默认 session id；为空时使用 {@code loongmain.agent.default-session-id}。
+         * HarnessAgent 的默认 session id；为空时使用 {@code lykke.agent.default-session-id}。
          */
         private String defaultSessionId;
 

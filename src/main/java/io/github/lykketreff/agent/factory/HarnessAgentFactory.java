@@ -16,7 +16,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * 根据 {@code loongmain.agent.harness} 配置创建 HarnessAgent。
+ * 根据 {@code lykke.agent.harness} 配置创建 HarnessAgent。
  */
 public final class HarnessAgentFactory {
 

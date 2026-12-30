@@ -84,18 +84,18 @@ public class McpServerRegistrar {
             switch (transport) {
                 case "stdio" -> builder.stdioTransport(
                         requireText(server.getCommand(),
-                                "loongmain.agent.mcp.servers." + serverKey + ".command"),
+                                "lykke.agent.mcp.servers." + serverKey + ".command"),
                         server.getArgs(),
                         server.getEnv());
                 case "sse" -> {
                     requireText(server.getUrl(),
-                            "loongmain.agent.mcp.servers." + serverKey + ".url");
+                            "lykke.agent.mcp.servers." + serverKey + ".url");
                     builder.sseTransport(server.getUrl());
                     applyHttpOptions(builder, server);
                 }
                 case "streamable-http" -> {
                     requireText(server.getUrl(),
-                            "loongmain.agent.mcp.servers." + serverKey + ".url");
+                            "lykke.agent.mcp.servers." + serverKey + ".url");
                     builder.streamableHttpTransport(server.getUrl());
                     applyHttpOptions(builder, server);
                 }

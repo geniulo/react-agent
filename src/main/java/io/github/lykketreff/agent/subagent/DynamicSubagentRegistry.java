@@ -17,7 +17,7 @@ import java.util.Map;
  *       {@code registry.bindTo(harnessBuilder::subagentFactory)}。</li>
  * </ul>
  *
- * <p>Spring Boot 自动配置会为 {@code loongmain.agent.agents} 中的每个 agent 自动注册一条记录，
+ * <p>Spring Boot 自动配置会为 {@code lykke.agent.agents} 中的每个 agent 自动注册一条记录，
  * 名称是配置 key（也就是 harness 的 {@code agent_id}），目标是
  * {@code ReactAgentManager} 管理的那个 ReActAgent 实例。依赖方只需在 build
  * {@code HarnessAgent} 之前调用 {@link #bindTo(SubagentBinder)} 即可。</p>

@@ -40,7 +40,7 @@ public class DefaultReactAgentManager implements ReactAgentManager {
             if (!instances.containsKey(configuredDefault)) {
                 closeInstances(instances);
                 throw new IllegalArgumentException(
-                        "loongmain.agent.default-agent 指向不存在的 agent: " + configuredDefault
+                        "lykke.agent.default-agent 指向不存在的 agent: " + configuredDefault
                                 + "，可选 agent: " + instances.keySet());
             }
             this.defaultAgentKey = configuredDefault;
@@ -54,7 +54,7 @@ public class DefaultReactAgentManager implements ReactAgentManager {
         String agentKey = defaultAgentKey;
         if (agentKey == null) {
             throw new IllegalStateException(
-                    "没有配置任何 ReactAgent，请检查 loongmain.agent.agents");
+                    "没有配置任何 ReactAgent，请检查 lykke.agent.agents");
         }
         return getAgent(agentKey);
     }

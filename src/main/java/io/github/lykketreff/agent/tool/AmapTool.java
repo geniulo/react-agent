@@ -221,7 +221,7 @@ public class AmapTool {
     private String apiKey() {
         if (!HttpToolSupport.hasText(properties.getApiKey())) {
             throw new ReactAgentToolException(
-                    "高德地图工具未配置 api-key，请设置 loongmain.agent.tools.amap.api-key");
+                    "高德地图工具未配置 api-key，请设置 lykke.agent.tools.amap.api-key");
         }
         return properties.getApiKey().trim();
     }

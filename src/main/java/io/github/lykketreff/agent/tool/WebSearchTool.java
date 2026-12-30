@@ -56,7 +56,7 @@ public class WebSearchTool {
         String apiKey = properties.getApiKey();
         if (!HttpToolSupport.hasText(apiKey)) {
             throw new ReactAgentToolException(
-                    "网页搜索未配置 api-key，请设置 loongmain.agent.tools.web-search.api-key");
+                    "网页搜索未配置 api-key，请设置 lykke.agent.tools.web-search.api-key");
         }
 
         String provider = HttpToolSupport.hasText(properties.getProvider())

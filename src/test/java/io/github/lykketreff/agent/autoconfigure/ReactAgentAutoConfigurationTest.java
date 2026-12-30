@@ -1,4 +1,4 @@
-package io.github.lykketreff.agent.autoconfigure;
+package io.github.lykke.agent.autoconfigure;
 
 import io.agentscope.core.ReActAgent;
 import io.agentscope.core.agent.RuntimeContext;
@@ -9,16 +9,16 @@ import io.agentscope.core.state.InMemoryAgentStateStore;
 import io.agentscope.core.state.State;
 import io.agentscope.harness.agent.HarnessAgent;
 import io.agentscope.harness.agent.middleware.SubagentEntry;
-import io.github.lykketreff.agent.autoconfigure.ReactAgentAutoConfiguration;
-import io.github.lykketreff.agent.config.ReactAgentProperties;
-import io.github.lykketreff.agent.manager.ReactAgentManager;
-import io.github.lykketreff.agent.service.ReactAgentChatRequest;
-import io.github.lykketreff.agent.service.ReactAgentChatResponse;
-import io.github.lykketreff.agent.service.ReactAgentService;
-import io.github.lykketreff.agent.subagent.DynamicSubagentRegistry;
-import io.github.lykketreff.agent.support.StubChatModel;
-import io.github.lykketreff.agent.support.StubChatModelRouter;
-import io.github.lykketreff.modelrouter.chat.ChatModelRouter;
+import io.github.lykke.agent.autoconfigure.ReactAgentAutoConfiguration;
+import io.github.lykke.agent.config.ReactAgentProperties;
+import io.github.lykke.agent.manager.ReactAgentManager;
+import io.github.lykke.agent.service.ReactAgentChatRequest;
+import io.github.lykke.agent.service.ReactAgentChatResponse;
+import io.github.lykke.agent.service.ReactAgentService;
+import io.github.lykke.agent.subagent.DynamicSubagentRegistry;
+import io.github.lykke.agent.support.StubChatModel;
+import io.github.lykke.agent.support.StubChatModelRouter;
+import io.github.lykke.modelrouter.chat.ChatModelRouter;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
@@ -50,19 +50,19 @@ class ReactAgentAutoConfigurationTest {
             .withConfiguration(AutoConfigurations.of(ReactAgentAutoConfiguration.class))
             .withUserConfiguration(StubRouterConfiguration.class)
             .withPropertyValues(
-                    "loongmain.agent.default-agent=agent-a",
-                    "loongmain.agent.request-timeout=10s",
-                    "loongmain.agent.agents.agent-a.name=Agent A",
-                    "loongmain.agent.agents.agent-a.provider=stub",
-                    "loongmain.agent.agents.agent-a.model=stub-a",
-                    "loongmain.agent.agents.agent-a.sys-prompt=你是 Agent A",
-                    "loongmain.agent.agents.agent-a.tools[0]=web-search",
-                    "loongmain.agent.agents.agent-a.tools[1]=weather",
-                    "loongmain.agent.agents.agent-b.name=Agent B",
-                    "loongmain.agent.agents.agent-b.provider=stub",
-                    "loongmain.agent.agents.agent-b.model=stub-b",
-                    "loongmain.agent.agents.agent-b.sys-prompt=你是 Agent B",
-                    "loongmain.agent.agents.agent-b.tools[0]=weather");
+                    "lykke.agent.default-agent=agent-a",
+                    "lykke.agent.request-timeout=10s",
+                    "lykke.agent.agents.agent-a.name=Agent A",
+                    "lykke.agent.agents.agent-a.provider=stub",
+                    "lykke.agent.agents.agent-a.model=stub-a",
+                    "lykke.agent.agents.agent-a.sys-prompt=你是 Agent A",
+                    "lykke.agent.agents.agent-a.tools[0]=web-search",
+                    "lykke.agent.agents.agent-a.tools[1]=weather",
+                    "lykke.agent.agents.agent-b.name=Agent B",
+                    "lykke.agent.agents.agent-b.provider=stub",
+                    "lykke.agent.agents.agent-b.model=stub-b",
+                    "lykke.agent.agents.agent-b.sys-prompt=你是 Agent B",
+                    "lykke.agent.agents.agent-b.tools[0]=weather");
 
     @Test
     void createsMultipleAgentsWithIndependentContextsAndSelectedTools() {
@@ -149,12 +149,12 @@ class ReactAgentAutoConfigurationTest {
     void bindsMcpConfiguration() {
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.mcp.enabled=false",
-                        "loongmain.agent.mcp.fail-fast=false",
-                        "loongmain.agent.mcp.servers.local.transport=streamable-http",
-                        "loongmain.agent.mcp.servers.local.url=http://localhost:9000/mcp",
-                        "loongmain.agent.mcp.servers.local.headers.Authorization=Bearer token",
-                        "loongmain.agent.mcp.servers.local.protocol-versions[0]=2024-11-05")
+                        "lykke.agent.mcp.enabled=false",
+                        "lykke.agent.mcp.fail-fast=false",
+                        "lykke.agent.mcp.servers.local.transport=streamable-http",
+                        "lykke.agent.mcp.servers.local.url=http://localhost:9000/mcp",
+                        "lykke.agent.mcp.servers.local.headers.Authorization=Bearer token",
+                        "lykke.agent.mcp.servers.local.protocol-versions[0]=2024-11-05")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     ReactAgentProperties properties =
@@ -174,7 +174,7 @@ class ReactAgentAutoConfigurationTest {
     void rejectsUnknownAgentToolAtStartup() {
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.agents.agent-a.tools[0]=unknown-tool")
+                        "lykke.agent.agents.agent-a.tools[0]=unknown-tool")
                 .run(context -> assertNotNull(context.getStartupFailure()));
     }
 
@@ -185,8 +185,8 @@ class ReactAgentAutoConfigurationTest {
 
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.memory.type=json-file",
-                        "loongmain.agent.memory.path=" + memoryPath)
+                        "lykke.agent.memory.type=json-file",
+                        "lykke.agent.memory.path=" + memoryPath)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     ReactAgentService service = context.getBean(ReactAgentService.class);
@@ -201,8 +201,8 @@ class ReactAgentAutoConfigurationTest {
         assertNotNull(sessionId.get());
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.memory.type=json-file",
-                        "loongmain.agent.memory.path=" + memoryPath)
+                        "lykke.agent.memory.type=json-file",
+                        "lykke.agent.memory.path=" + memoryPath)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     StubModels models = context.getBean(StubModels.class);
@@ -221,8 +221,8 @@ class ReactAgentAutoConfigurationTest {
     void usesCustomAgentStateStoreBean() {
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.memory.type=bean",
-                        "loongmain.agent.memory.bean-name=customStateStore")
+                        "lykke.agent.memory.type=bean",
+                        "lykke.agent.memory.bean-name=customStateStore")
                 .withUserConfiguration(CustomStateStoreConfiguration.class)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
@@ -238,7 +238,7 @@ class ReactAgentAutoConfigurationTest {
     @Test
     void autoRegistersYmlAgentsIntoDynamicSubagentRegistryForHarnessBuilder(@TempDir Path workspace) {
         contextRunner
-                .withPropertyValues("loongmain.agent.agents.agent-a.description=负责处理 A 类任务")
+                .withPropertyValues("lykke.agent.agents.agent-a.description=负责处理 A 类任务")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     ReactAgentManager manager = context.getBean(ReactAgentManager.class);

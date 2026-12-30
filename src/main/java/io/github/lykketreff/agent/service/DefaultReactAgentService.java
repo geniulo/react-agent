@@ -74,7 +74,7 @@ public class DefaultReactAgentService implements ReactAgentService {
         String defaultAgentKey = agentManager.defaultAgentKey();
         if (defaultAgentKey == null) {
             throw new IllegalStateException(
-                    "没有配置任何 ReactAgent，请检查 loongmain.agent.agents");
+                    "没有配置任何 ReactAgent，请检查 lykke.agent.agents");
         }
         return defaultAgentKey;
     }

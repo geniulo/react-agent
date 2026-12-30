@@ -17,7 +17,7 @@
 
     <name>react-agent</name>
     <description>Configuration-driven multi-agent starter for AgentScope Java ReActAgent</description>
-    <url>https://github.com/loongmain/react-agent</url>
+    <url>https://github.com/lykketreff/react-agent</url>
 
     <licenses>
         <license>
@@ -36,9 +36,9 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/loongmain/react-agent.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/loongmain/react-agent.git</developerConnection>
-        <url>https://github.com/loongmain/react-agent</url>
+        <connection>scm:git:https://github.com/lykketreff/react-agent.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/lykketreff/react-agent.git</developerConnection>
+        <url>https://github.com/lykketreff/react-agent</url>
     </scm>
 
     <dependencies>

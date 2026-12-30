@@ -43,25 +43,25 @@ class HarnessAgentAutoConfigurationTest {
                     ReactAgentAutoConfiguration.class, HarnessAgentAutoConfiguration.class))
             .withUserConfiguration(StubRouterConfiguration.class)
             .withPropertyValues(
-                    "loongmain.agent.default-agent=agent-a",
-                    "loongmain.agent.agents.agent-a.name=Agent A",
-                    "loongmain.agent.agents.agent-a.description=负责处理 A 类任务",
-                    "loongmain.agent.agents.agent-a.provider=stub",
-                    "loongmain.agent.agents.agent-a.model=stub-a",
-                    "loongmain.agent.agents.agent-b.name=Agent B",
-                    "loongmain.agent.agents.agent-b.provider=stub",
-                    "loongmain.agent.agents.agent-b.model=stub-b");
+                    "lykke.agent.default-agent=agent-a",
+                    "lykke.agent.agents.agent-a.name=Agent A",
+                    "lykke.agent.agents.agent-a.description=负责处理 A 类任务",
+                    "lykke.agent.agents.agent-a.provider=stub",
+                    "lykke.agent.agents.agent-a.model=stub-a",
+                    "lykke.agent.agents.agent-b.name=Agent B",
+                    "lykke.agent.agents.agent-b.provider=stub",
+                    "lykke.agent.agents.agent-b.model=stub-b");
 
     @Test
     void createsHarnessAgentFromPropertiesAndBindsYmlAgents(@TempDir Path workspace) {
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.harness.name=主 Agent",
-                        "loongmain.agent.harness.agent-id=harness-a",
-                        "loongmain.agent.harness.description=负责调度子 Agent",
-                        "loongmain.agent.harness.max-iters=7",
-                        "loongmain.agent.harness.default-session-id=harness-default",
-                        "loongmain.agent.harness.workspace=" + workspace)
+                        "lykke.agent.harness.name=主 Agent",
+                        "lykke.agent.harness.agent-id=harness-a",
+                        "lykke.agent.harness.description=负责调度子 Agent",
+                        "lykke.agent.harness.max-iters=7",
+                        "lykke.agent.harness.default-session-id=harness-default",
+                        "lykke.agent.harness.workspace=" + workspace)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     HarnessAgent harness = context.getBean(HarnessAgent.class);
@@ -93,7 +93,7 @@ class HarnessAgentAutoConfigurationTest {
     @Test
     void harnessAgentUsesDefaultsWhenPropertiesAreOmitted(@TempDir Path workspace) {
         contextRunner
-                .withPropertyValues("loongmain.agent.harness.workspace=" + workspace)
+                .withPropertyValues("lykke.agent.harness.workspace=" + workspace)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     HarnessAgent harness = context.getBean(HarnessAgent.class);
@@ -108,7 +108,7 @@ class HarnessAgentAutoConfigurationTest {
     @Test
     void replacedRegistryEntryIsUsedOnNextSpawn(@TempDir Path workspace) {
         contextRunner
-                .withPropertyValues("loongmain.agent.harness.workspace=" + workspace)
+                .withPropertyValues("lykke.agent.harness.workspace=" + workspace)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     HarnessAgent harness = context.getBean(HarnessAgent.class);
@@ -127,8 +127,8 @@ class HarnessAgentAutoConfigurationTest {
     void autoBindSubagentsCanBeDisabled(@TempDir Path workspace) {
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.harness.workspace=" + workspace,
-                        "loongmain.agent.harness.auto-bind-subagents=false")
+                        "lykke.agent.harness.workspace=" + workspace,
+                        "lykke.agent.harness.auto-bind-subagents=false")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     HarnessAgent harness = context.getBean(HarnessAgent.class);
@@ -144,8 +144,8 @@ class HarnessAgentAutoConfigurationTest {
         contextRunner
                 .withUserConfiguration(RecordingCustomizerConfiguration.class)
                 .withPropertyValues(
-                        "loongmain.agent.harness.agent-id=harness-a",
-                        "loongmain.agent.harness.workspace=" + workspace)
+                        "lykke.agent.harness.agent-id=harness-a",
+                        "lykke.agent.harness.workspace=" + workspace)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     HarnessAgent harness = context.getBean(HarnessAgent.class);
@@ -160,7 +160,7 @@ class HarnessAgentAutoConfigurationTest {
     void autoConfigurationBacksOffWhenUserDefinesHarnessAgent(@TempDir Path workspace) {
         contextRunner
                 .withUserConfiguration(CustomHarnessAgentConfiguration.class)
-                .withPropertyValues("loongmain.agent.harness.workspace=" + workspace)
+                .withPropertyValues("lykke.agent.harness.workspace=" + workspace)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     assertEquals(1, context.getBeansOfType(HarnessAgent.class).size());
@@ -175,8 +175,8 @@ class HarnessAgentAutoConfigurationTest {
     void autoConfigurationBacksOffWhenDisabled(@TempDir Path workspace) {
         contextRunner
                 .withPropertyValues(
-                        "loongmain.agent.harness.workspace=" + workspace,
-                        "loongmain.agent.harness.enabled=false")
+                        "lykke.agent.harness.workspace=" + workspace,
+                        "lykke.agent.harness.enabled=false")
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     assertTrue(context.getBeansOfType(HarnessAgent.class).isEmpty());
@@ -189,7 +189,7 @@ class HarnessAgentAutoConfigurationTest {
     void autoConfigurationBacksOffWhenHarnessClassIsMissing(@TempDir Path workspace) {
         contextRunner
                 .withClassLoader(new FilteredClassLoader(HarnessAgent.class))
-                .withPropertyValues("loongmain.agent.harness.workspace=" + workspace)
+                .withPropertyValues("lykke.agent.harness.workspace=" + workspace)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     assertTrue(context.getBeansOfType(HarnessAgent.class).isEmpty());
@@ -201,7 +201,7 @@ class HarnessAgentAutoConfigurationTest {
     void closingManagerIsIdempotentAndCreatesStateStoreForHarnessKey(@TempDir Path workspace) {
         contextRunner
                 .withUserConfiguration(StateStoreCaptureConfiguration.class)
-                .withPropertyValues("loongmain.agent.harness.workspace=" + workspace)
+                .withPropertyValues("lykke.agent.harness.workspace=" + workspace)
                 .run(context -> {
                     assertNull(context.getStartupFailure());
                     StateStoreCaptureConfiguration capture = context.getBean(
@@ -273,7 +273,7 @@ class HarnessAgentAutoConfigurationTest {
         @Bean(destroyMethod = "")
         HarnessAgent myHarnessAgent(
                 @org.springframework.beans.factory.annotation.Value(
-                        "${loongmain.agent.harness.workspace}") String workspace) {
+                        "${lykke.agent.harness.workspace}") String workspace) {
             return HarnessAgent.builder()
                     .name("custom-harness")
                     .workspace(workspace)

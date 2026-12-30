@@ -3,39 +3,39 @@
 基于 **AgentScope Java 2.0.5 ReActAgent** 的多 Agent Starter。
 
 它是一个可发布到 Maven Central 的普通 Starter jar，不包含独立 Web Server。其他 Spring Boot
-web 服务依赖坐标并添加 `loongmain.agent.*` 配置后，即可通过配置创建多个独立的 ReActAgent。
+web 服务依赖坐标并添加 `lykke.agent.*` 配置后，即可通过配置创建多个独立的 ReActAgent。
 
 坐标：
 
 ```text
-io.github.loongmain:react-agent:0.1.0-SNAPSHOT
+io.github.lykketreff:react-agent:0.1.0-SNAPSHOT
 ```
 
 配置根节点：
 
 ```text
-loongmain.agent
+lykke.agent
 ```
 
 主要类：
 
 ```text
-io.github.loongmain.agent.autoconfigure.ReactAgentAutoConfiguration
-io.github.loongmain.agent.autoconfigure.ReactAgentMemoryAutoConfiguration
-io.github.loongmain.agent.autoconfigure.HarnessAgentAutoConfiguration
-io.github.loongmain.agent.config.ReactAgentProperties
-io.github.loongmain.agent.config.HarnessAgentCustomizer
-io.github.loongmain.agent.config.ReactAgentToolkitCustomizer
-io.github.loongmain.agent.manager.ReactAgentManager
-io.github.loongmain.agent.manager.HarnessAgentManager
-io.github.loongmain.agent.service.ReactAgentService
-io.github.loongmain.agent.service.ReactAgentChatRequest
-io.github.loongmain.agent.service.ReactAgentChatResponse
-io.github.loongmain.agent.subagent.DynamicSubagentRegistry
-io.github.loongmain.agent.subagent.SubagentBinder
-io.github.loongmain.agent.subagent.SubagentProvider
-io.github.loongmain.agent.memory.ReactAgentStateStoreFactory
-io.github.loongmain.agent.memory.NamespacedAgentStateStore
+io.github.lykketreff.agent.autoconfigure.ReactAgentAutoConfiguration
+io.github.lykketreff.agent.autoconfigure.ReactAgentMemoryAutoConfiguration
+io.github.lykketreff.agent.autoconfigure.HarnessAgentAutoConfiguration
+io.github.lykketreff.agent.config.ReactAgentProperties
+io.github.lykketreff.agent.config.HarnessAgentCustomizer
+io.github.lykketreff.agent.config.ReactAgentToolkitCustomizer
+io.github.lykketreff.agent.manager.ReactAgentManager
+io.github.lykketreff.agent.manager.HarnessAgentManager
+io.github.lykketreff.agent.service.ReactAgentService
+io.github.lykketreff.agent.service.ReactAgentChatRequest
+io.github.lykketreff.agent.service.ReactAgentChatResponse
+io.github.lykketreff.agent.subagent.DynamicSubagentRegistry
+io.github.lykketreff.agent.subagent.SubagentBinder
+io.github.lykketreff.agent.subagent.SubagentProvider
+io.github.lykketreff.agent.memory.ReactAgentStateStoreFactory
+io.github.lykketreff.agent.memory.NamespacedAgentStateStore
 ```
 
 ### 包结构
@@ -45,33 +45,33 @@ io.github.loongmain.agent.memory.NamespacedAgentStateStore
 
 | 包 | 职责 | 主要类 |
 | --- | --- | --- |
-| `io.github.loongmain.agent.autoconfigure` | Spring Boot 自动配置与条件装配 | `ReactAgentAutoConfiguration`、`ReactAgentMemoryAutoConfiguration`、`HarnessAgentAutoConfiguration` |
-| `io.github.loongmain.agent.config` | `loongmain.agent.*` 配置属性与扩展点接口 | `ReactAgentProperties`、`ReactAgentToolkitCustomizer`、`HarnessAgentCustomizer` |
-| `io.github.loongmain.agent.factory` | 根据配置构建底层 Agent | `ReactAgentFactory`、`HarnessAgentFactory`、`ReactAgentInstance` |
-| `io.github.loongmain.agent.manager` | Agent 创建后的持有与生命周期管理 | `ReactAgentManager`、`DefaultReactAgentManager`、`HarnessAgentManager`、`DefaultHarnessAgentManager`|
-| `io.github.loongmain.agent.service` | 对话门面与请求/响应 DTO | `ReactAgentService`、`ReactAgentChatRequest`、`ReactAgentChatResponse` |
-| `io.github.loongmain.agent.memory` | 会话状态存储 | `ReactAgentStateStoreFactory`、`NamespacedAgentStateStore` |
-| `io.github.loongmain.agent.prompt` | 内置系统提示词 | `ReactAgentPrompts` |
-| `io.github.loongmain.agent.subagent` | 子 Agent 动态注册与 Harness 绑定 | `DynamicSubagentRegistry`、`SubagentBinder`、`SubagentProvider` |
-| `io.github.loongmain.agent.tool` | 内置工具及自定义 HTTP 工具支持 | `WeatherTool`、`AmapTool`、`WebSearchTool`、`HttpToolSupport` |
-| `io.github.loongmain.agent.mcp` | MCP 服务注册 | `McpServerRegistrar` |
+| `io.github.lykketreff.agent.autoconfigure` | Spring Boot 自动配置与条件装配 | `ReactAgentAutoConfiguration`、`ReactAgentMemoryAutoConfiguration`、`HarnessAgentAutoConfiguration` |
+| `io.github.lykketreff.agent.config` | `lykke.agent.*` 配置属性与扩展点接口 | `ReactAgentProperties`、`ReactAgentToolkitCustomizer`、`HarnessAgentCustomizer` |
+| `io.github.lykketreff.agent.factory` | 根据配置构建底层 Agent | `ReactAgentFactory`、`HarnessAgentFactory`、`ReactAgentInstance` |
+| `io.github.lykketreff.agent.manager` | Agent 创建后的持有与生命周期管理 | `ReactAgentManager`、`DefaultReactAgentManager`、`HarnessAgentManager`、`DefaultHarnessAgentManager`|
+| `io.github.lykketreff.agent.service` | 对话门面与请求/响应 DTO | `ReactAgentService`、`ReactAgentChatRequest`、`ReactAgentChatResponse` |
+| `io.github.lykketreff.agent.memory` | 会话状态存储 | `ReactAgentStateStoreFactory`、`NamespacedAgentStateStore` |
+| `io.github.lykketreff.agent.prompt` | 内置系统提示词 | `ReactAgentPrompts` |
+| `io.github.lykketreff.agent.subagent` | 子 Agent 动态注册与 Harness 绑定 | `DynamicSubagentRegistry`、`SubagentBinder`、`SubagentProvider` |
+| `io.github.lykketreff.agent.tool` | 内置工具及自定义 HTTP 工具支持 | `WeatherTool`、`AmapTool`、`WebSearchTool`、`HttpToolSupport` |
+| `io.github.lykketreff.agent.mcp` | MCP 服务注册 | `McpServerRegistrar` |
 
 Spring Boot 自动配置入口仍通过 `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`
-注册（`io.github.loongmain.agent.autoconfigure.ReactAgentAutoConfiguration` 与
-`io.github.loongmain.agent.autoconfigure.HarnessAgentAutoConfiguration`），依赖方的
+注册（`io.github.lykketreff.agent.autoconfigure.ReactAgentAutoConfiguration` 与
+`io.github.lykketreff.agent.autoconfigure.HarnessAgentAutoConfiguration`），依赖方的
 `@ComponentScan` 不需要扫描本库的包。
 
 ## 能力
 
-- 配置文件中通过 `loongmain.agent.agents` 定义任意数量的 ReActAgent；
+- 配置文件中通过 `lykke.agent.agents` 定义任意数量的 ReActAgent；
 - 每个 agent 可以独立配置名称、描述、模型、系统提示词、最大迭代次数；
 - 默认使用 `InMemoryAgentStateStore`，通过 agent 命名空间隔离会话上下文；
-- 可通过 `loongmain.agent.memory` 切换本地文件、Redis、MySQL、PostgreSQL、MongoDB 或自定义 Bean 存储；
-- 工具在 `loongmain.agent.tools` 统一定义，agent 通过工具类型选择需要的工具；
-- MCP 服务在 `loongmain.agent.mcp.servers` 统一定义，agent 通过服务 key 选择需要的 MCP；
+- 可通过 `lykke.agent.memory` 切换本地文件、Redis、MySQL、PostgreSQL、MongoDB 或自定义 Bean 存储；
+- 工具在 `lykke.agent.tools` 统一定义，agent 通过工具类型选择需要的工具；
+- MCP 服务在 `lykke.agent.mcp.servers` 统一定义，agent 通过服务 key 选择需要的 MCP；
 - `ReactAgentManager` 按 key 获取原始 `ReActAgent`；
 - 自动把 yml 中配置的每个 agent 注册进 `DynamicSubagentRegistry`，依赖方 build `HarnessAgent` 时可一行挂载为子 Agent；
-- 依赖方引入 `agentscope-harness` 后，可通过 `loongmain.agent.harness` 自动创建 `HarnessAgent` 并把注册表中的 ReActAgent 注册为其子 Agent；
+- 依赖方引入 `agentscope-harness` 后，可通过 `lykke.agent.harness` 自动创建 `HarnessAgent` 并把注册表中的 ReActAgent 注册为其子 Agent；
 - `ReactAgentService` 提供统一的 userId/sessionId 对话便捷方法；
 - 提供 `ReactAgentStateStoreFactory` 扩展点，可完全自定义会话存储工厂；
 - 提供 `ReactAgentToolkitCustomizer` 扩展点，追加自定义工具。
@@ -84,9 +84,9 @@ Spring Boot 自动配置入口仍通过 `META-INF/spring/org.springframework.boo
 <dependencyManagement>
     <dependencies>
         <dependency>
-            <groupId>io.github.loongmain</groupId>
+            <groupId>io.github.lykketreff</groupId>
             <artifactId>agent-starter-parent</artifactId>
-            <version>0.1.0-SNAPSHOT</version>
+            <version>0.1.1</version>
             <type>pom</type>
             <scope>import</scope>
         </dependency>
@@ -94,7 +94,7 @@ Spring Boot 自动配置入口仍通过 `META-INF/spring/org.springframework.boo
 </dependencyManagement>
 
 <dependency>
-    <groupId>io.github.loongmain</groupId>
+    <groupId>io.github.lykketreff</groupId>
     <artifactId>react-agent</artifactId>
 </dependency>
 ```
@@ -103,18 +103,18 @@ Spring Boot 自动配置入口仍通过 `META-INF/spring/org.springframework.boo
 
 ```xml
 <dependency>
-    <groupId>io.github.loongmain</groupId>
+    <groupId>io.github.lykketreff</groupId>
     <artifactId>react-agent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.1</version>
 </dependency>
 ```
 
 ## 最小配置：多个 Agent
 
-所有配置统一从 `loongmain` 开始。`model-router` 和 `agent` 是 `loongmain` 下的两个节点：
+所有配置统一从 `lykke` 开始。`model-router` 和 `agent` 是 `lykke` 下的两个节点：
 
 ```yaml
-loongmain:
+lykke:
   model-router:
     chat:
       default-provider: deepseek
@@ -173,7 +173,7 @@ loongmain:
 
 ### Agent 字段
 
-`loongmain.agent.agents.<agentKey>`：
+`lykke.agent.agents.<agentKey>`：
 
 | 字段 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -190,19 +190,19 @@ loongmain:
 
 | 字段 | 默认值 | 说明 |
 | --- | --- | --- |
-| `loongmain.agent.enabled` | `true` | 是否启用自动配置 |
-| `loongmain.agent.default-agent` | 第一个 agent | 默认 agent key |
-| `loongmain.agent.default-user-id` | `anonymous` | 请求未提供 userId 时使用 |
-| `loongmain.agent.default-session-id` | `default` | ReActAgent 的默认 session id |
-| `loongmain.agent.request-timeout` | `2m` | 单次对话超时 |
-| `loongmain.agent.memory` | `type: in-memory` | 会话状态存储，支持本地/远程 AgentStateStore，详见“会话内存” |
+| `lykke.agent.enabled` | `true` | 是否启用自动配置 |
+| `lykke.agent.default-agent` | 第一个 agent | 默认 agent key |
+| `lykke.agent.default-user-id` | `anonymous` | 请求未提供 userId 时使用 |
+| `lykke.agent.default-session-id` | `default` | ReActAgent 的默认 session id |
+| `lykke.agent.request-timeout` | `2m` | 单次对话超时 |
+| `lykke.agent.memory` | `type: in-memory` | 会话状态存储，支持本地/远程 AgentStateStore，详见“会话内存” |
 
 ## 使用 `ReactAgentManager`
 
 web 项目注入 `ReactAgentManager` 后可以按 key 获取任意 agent：
 
 ```java
-import io.github.loongmain.agent.manager.ReactAgentManager;
+import io.github.lykketreff.agent.manager.ReactAgentManager;
 
 @Service
 public class MyAgentFacade {
@@ -245,16 +245,16 @@ manager.clearContext("elderly-care", "user-1", "session-1");
 ## 动态注册为 HarnessAgent 的子 Agent
 
 自动配置会额外提供一个 `DynamicSubagentRegistry` Bean，并在创建时把
-`loongmain.agent.agents` 中的每个 agent 注册进去：
+`lykke.agent.agents` 中的每个 agent 注册进去：
 
-- 注册名称（harness 的 `agent_id`）就是 `loongmain.agent.agents` 下的配置 key；
+- 注册名称（harness 的 `agent_id`）就是 `lykke.agent.agents` 下的配置 key；
 - 描述按 `description` → `name` → 配置 key 的顺序回退，建议在 yml 中显式写 `description`，
   便于主 Agent 选择合适的子 Agent；
 - 每次 spawn 解析到的都是 `ReactAgentManager` 管理的同一个 `ReActAgent` 实例，
   模型、系统提示词、工具、MCP 和会话存储全部沿用 yml 配置，无需手工重新构造。
 
 ```yaml
-loongmain:
+lykke:
   agent:
     agents:
       weather-guide:
@@ -273,7 +273,7 @@ loongmain:
 用一行方法引用把 yml 中配置的 ReActAgent 全部注册为主 Agent 可调用的子 Agent：
 
 ```java
-import io.github.loongmain.agent.subagent.DynamicSubagentRegistry;
+import io.github.lykketreff.agent.subagent.DynamicSubagentRegistry;
 
 @Resource
 private ChatModelRouter chatModelRouter;
@@ -297,11 +297,11 @@ HarnessAgent harnessAgent = builder.build();
 ### HarnessAgent 自动配置（推荐）
 
 引入 `agentscope-harness` 后，自动配置会额外提供 `HarnessAgentManager` 和 `HarnessAgent` Bean，
-读取 `loongmain.agent.harness` 配置并在创建时自动调用 `DynamicSubagentRegistry.bindTo(...)`
+读取 `lykke.agent.harness` 配置并在创建时自动调用 `DynamicSubagentRegistry.bindTo(...)`
 把 yml 中的 ReActAgent 全部注册为子 Agent，依赖方无需自己写 build 代码：
 
 ```yaml
-loongmain:
+lykke:
   agent:
     harness:
       enabled: true
@@ -330,27 +330,27 @@ public class MyHarnessService {
 
 | 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `loongmain.agent.harness.enabled` | `true` | 是否启用自动配置 |
-| `loongmain.agent.harness.name` | `agent-id` 或 `harness-agent` | 名称 |
-| `loongmain.agent.harness.agent-id` | `name` | 主 Agent 身份标识，状态存储命名空间按 `harness:<agent-id>` 隔离 |
-| `loongmain.agent.harness.description` | `name` | 描述 |
-| `loongmain.agent.harness.provider` | 当前激活厂商 | 模型厂商 |
-| `loongmain.agent.harness.model` | 厂商默认模型 | 模型 key |
-| `loongmain.agent.harness.sys-prompt` | 无 | 系统提示词 |
-| `loongmain.agent.harness.max-iters` | `10` | 最大迭代次数 |
-| `loongmain.agent.harness.workspace` | harness 默认工作目录 | 工作目录 |
-| `loongmain.agent.harness.default-session-id` | 顶层 `default-session-id`，否则 `default` | 默认 session id |
-| `loongmain.agent.harness.auto-bind-subagents` | `true` | 创建时是否自动把 `DynamicSubagentRegistry` 中的全部子 Agent 注册到该 HarnessAgent |
+| `lykke.agent.harness.enabled` | `true` | 是否启用自动配置 |
+| `lykke.agent.harness.name` | `agent-id` 或 `harness-agent` | 名称 |
+| `lykke.agent.harness.agent-id` | `name` | 主 Agent 身份标识，状态存储命名空间按 `harness:<agent-id>` 隔离 |
+| `lykke.agent.harness.description` | `name` | 描述 |
+| `lykke.agent.harness.provider` | 当前激活厂商 | 模型厂商 |
+| `lykke.agent.harness.model` | 厂商默认模型 | 模型 key |
+| `lykke.agent.harness.sys-prompt` | 无 | 系统提示词 |
+| `lykke.agent.harness.max-iters` | `10` | 最大迭代次数 |
+| `lykke.agent.harness.workspace` | harness 默认工作目录 | 工作目录 |
+| `lykke.agent.harness.default-session-id` | 顶层 `default-session-id`，否则 `default` | 默认 session id |
+| `lykke.agent.harness.auto-bind-subagents` | `true` | 创建时是否自动把 `DynamicSubagentRegistry` 中的全部子 Agent 注册到该 HarnessAgent |
 
 自动配置在以下情况会退避（不创建上面的 Bean，依赖方可继续手工 build）：
-classpath 上没有 `agentscope-harness`、`loongmain.agent.enabled=false` 或
-`loongmain.agent.harness.enabled=false`、或者容器里已经定义了 `HarnessAgent` / `HarnessAgentManager` Bean。
+classpath 上没有 `agentscope-harness`、`lykke.agent.enabled=false` 或
+`lykke.agent.harness.enabled=false`、或者容器里已经定义了 `HarnessAgent` / `HarnessAgentManager` Bean。
 
 需要在自动绑定之外追加自定义子 Agent 或调整 Builder 时，可注册 `HarnessAgentCustomizer` Bean，
 它在自动绑定之后按 Spring `@Order` 顺序执行：
 
 ```java
-import io.github.loongmain.agent.config.HarnessAgentCustomizer;
+import io.github.lykketreff.agent.config.HarnessAgentCustomizer;
 
 @Bean
 HarnessAgentCustomizer extraSubagents(Agent myAuditorAgent) {
@@ -362,7 +362,7 @@ HarnessAgentCustomizer extraSubagents(Agent myAuditorAgent) {
 如不想使用自动配置，也可以手工 build（此时用 `DynamicSubagentRegistry.bindTo` 方法引用接入）：
 
 ```java
-import io.github.loongmain.agent.subagent.DynamicSubagentRegistry;
+import io.github.lykketreff.agent.subagent.DynamicSubagentRegistry;
 
 HarnessAgent.Builder builder = HarnessAgent.builder()
         .name("p-harness")
@@ -395,9 +395,9 @@ registry.size();
 如果只关心多轮对话，可以直接使用 `ReactAgentService`：
 
 ```java
-import io.github.loongmain.agent.service.ReactAgentChatRequest;
-import io.github.loongmain.agent.service.ReactAgentChatResponse;
-import io.github.loongmain.agent.service.ReactAgentService;
+import io.github.lykketreff.agent.service.ReactAgentChatRequest;
+import io.github.lykketreff.agent.service.ReactAgentChatResponse;
+import io.github.lykketreff.agent.service.ReactAgentService;
 
 @RestController
 @RequestMapping("/api/agents")
@@ -451,10 +451,10 @@ public class AgentController {
 ## 会话内存
 
 AgentScope 2.0.5 使用 `AgentStateStore` 按 `(userId, sessionId)` 保存对话上下文。`react-agent`
-默认使用本地内存，并支持通过 `loongmain.agent.memory` 切换到本地文件或远程服务：
+默认使用本地内存，并支持通过 `lykke.agent.memory` 切换到本地文件或远程服务：
 
 ```yaml
-loongmain:
+lykke:
   agent:
     memory:
       type: in-memory
@@ -480,7 +480,7 @@ loongmain:
 | `mongodb` | 远程 | 使用 `MongoAgentStateStore` |
 | `bean` | 自定义 | 使用容器中的任意 `AgentStateStore` Bean |
 
-`loongmain.agent.memory` 字段：
+`lykke.agent.memory` 字段：
 
 | 字段 | 适用类型 | 说明 |
 | --- | --- | --- |
@@ -501,7 +501,7 @@ loongmain:
 示例：
 
 ```yaml
-loongmain:
+lykke:
   agent:
     memory:
       # 本地文件
@@ -510,7 +510,7 @@ loongmain:
 ```
 
 ```yaml
-loongmain:
+lykke:
   agent:
     memory:
       # Redis
@@ -520,7 +520,7 @@ loongmain:
 ```
 
 ```yaml
-loongmain:
+lykke:
   agent:
     memory:
       # MySQL，使用 Spring 容器中的 DataSource
@@ -532,7 +532,7 @@ loongmain:
 ```
 
 ```yaml
-loongmain:
+lykke:
   agent:
     memory:
       # PostgreSQL
@@ -544,7 +544,7 @@ loongmain:
 ```
 
 ```yaml
-loongmain:
+lykke:
   agent:
     memory:
       # MongoDB
@@ -556,7 +556,7 @@ loongmain:
 ```
 
 ```yaml
-loongmain:
+lykke:
   agent:
     memory:
       # 使用自定义 AgentStateStore Bean
@@ -600,7 +600,7 @@ MySQL/PostgreSQL 类型使用应用中已有的 `DataSource` Bean；Redis 类型
 生产环境如果没有建库权限，建议提前创建表并把该选项保持为 `false`。
 
 如果需要完全控制存储创建逻辑，可以声明自己的 `ReactAgentStateStoreFactory` Bean；此时
-`loongmain.agent.memory` 的默认工厂不会生效。
+`lykke.agent.memory` 的默认工厂不会生效。
 
 ### 关于 Mem0
 
@@ -614,10 +614,10 @@ AgentScope 2.0.5 的 Mem0 扩展提供的是 `Mem0LongTermMemory`，实现的是
 
 ## 工具
 
-工具统一配置在 `loongmain.agent.tools`，agent 通过 `tools` 选择：
+工具统一配置在 `lykke.agent.tools`，agent 通过 `tools` 选择：
 
 ```yaml
-loongmain:
+lykke:
   agent:
     tools:
       web-search:
@@ -646,10 +646,10 @@ loongmain:
 
 ## MCP
 
-MCP 服务统一配置在 `loongmain.agent.mcp.servers`，agent 通过 `mcp-servers` 选择：
+MCP 服务统一配置在 `lykke.agent.mcp.servers`，agent 通过 `mcp-servers` 选择：
 
 ```yaml
-loongmain:
+lykke:
   agent:
     mcp:
       enabled: true
@@ -688,7 +688,7 @@ loongmain:
 提供 `ReactAgentToolkitCustomizer` Bean，可以按 agentKey 追加自定义工具：
 
 ```java
-import io.github.loongmain.agent.config.ReactAgentToolkitCustomizer;
+import io.github.lykketreff.agent.config.ReactAgentToolkitCustomizer;
 
 @Bean
 ReactAgentToolkitCustomizer customTools() {
@@ -719,13 +719,13 @@ mvn -f pom.xml clean deploy
 
 ```xml
 <dependency>
-    <groupId>io.github.loongmain</groupId>
+    <groupId>io.github.lykketreff</groupId>
     <artifactId>react-agent</artifactId>
     <version>${react-agent.version}</version>
 </dependency>
 ```
 
-发布前确认 `central` server、GPG 私钥和 `io.github.loongmain` namespace 已配置。发布父 POM
+发布前确认 `central` server、GPG 私钥和 `io.github.lykketreff` namespace 已配置。发布父 POM
 后，其他 web 服务只需依赖坐标并添加配置文件即可使用。
 
 ## 本地构建
